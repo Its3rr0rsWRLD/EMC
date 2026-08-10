@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="app-container">
+        
+        <!-- Elegant Minimal Header -->
+        <header class="app-header">
+            <h1 class="logo-title">ARCHIVE.</h1>
+            <span class="logo-subtitle">UNRELEASED TRACKS</span>
+        </header>
+
+        <!-- Floating Search -->
+        <div class="search-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search archive..." autocomplete="off">
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Track List Section -->
+            <ul class="archive-list" id="archive-container">
+                <!-- Placeholder Item -->
+                <li class="archive-item">
+                    <div class="track-info">
+                        <span class="track-name">Loading tracks...</span>
+                    </div>
+                </li>
+            </ul>
+        </main>
+
+        <!-- Glassmorphism Audio Player -->
+        <footer class="audio-player">
+            <div class="player-controls-container">
+                <div class="now-playing">
+                    <div class="now-playing-art">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <div class="now-playing-info">
+                        <h4 id="current-track-title">Select a track</h4>
+                        <span id="current-track-date">--/--/----</span>
+                    </div>
+                </div>
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn" aria-label="Previous">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg>
+                    </button>
+                    <button class="control-btn play-pause-btn" id="play-pause-btn" aria-label="Play">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                    <button class="control-btn" id="next-btn" aria-label="Next">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line></svg>
+                    </button>
+                </div>
+                <div class="player-volume">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                     <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+            
+            <div class="player-time-indicators">
+                <span id="time-current">0:00</span>
+                <span id="time-total">0:00</span>
+            </div>
+            <div class="player-progress-container">
+                <div class="player-progress-bar" id="progress-bar"></div>
+            </div>
+
+            <!-- Audio Element (hidden) -->
+            <audio id="audio-element"></audio>
+        </footer>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
